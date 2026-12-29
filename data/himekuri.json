@@ -1,0 +1,19 @@
+{
+  "interrupts": [
+    {
+      "date": "2026-12-29",
+      "image": "https://blogger.googleusercontent.com/img/b/example-interrupt.jpg",
+      "comment": "割り込みテスト：最近撮った夕景（1年間有効）"
+    }
+  ],
+  "normal": [
+    {
+      "image": "https://blogger.googleusercontent.com/img/b/example-normal-1.jpg",
+      "comment": "通常1枚目：古い風景写真"
+    },
+    {
+      "image": "https://blogger.googleusercontent.com/img/b/example-normal-2.jpg",
+      "comment": "通常2枚目：古い風景写真"
+    }
+  ]
+}
