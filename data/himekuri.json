@@ -2,18 +2,18 @@
   "interrupts": [
     {
       "date": "2026-12-29",
-      "image": "https://blogger.googleusercontent.com/img/b/example-interrupt.jpg",
-      "comment": "割り込みテスト：最近撮った夕景（1年間有効）"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsjuxLNN20xyZnO2CF4ISF5yltKUEnaemVcCDQZq-6cUbg6mTgt_RiMaTkyBKbsytKkQWxCql95d3jtKPNnYthRhmAp5Y_4U_UupHzFW_CtUSgFKC_BWNVD4-dlKFKwqVPbhNU_dE0rKY/w400-h300/DSCN0125.JPG",
+      "comment": "割り込みテスト：濃溝の滝（1年間有効）"
     }
   ],
   "normal": [
     {
-      "image": "https://blogger.googleusercontent.com/img/b/example-normal-1.jpg",
-      "comment": "通常1枚目：古い風景写真"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghD_W1nfYN2AyXvlur9M_ceN0cwNLwwjTc71UdIq5ZG9LsxhLCeK1uQaqb-iNmSRAeR-XbyXVArLXN3wwHXl8l6-xK6T2rfCvJXuvM4o0_PpmOuV1yNPOjYYyLQx71P5rW4o4x3Y2gJmg/w400-h300/DSCN0130.JPG",
+      "comment": "通常1枚目：粟又の滝（公開済み）"
     },
     {
-      "image": "https://blogger.googleusercontent.com/img/b/example-normal-2.jpg",
-      "comment": "通常2枚目：古い風景写真"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgjuT_KH-vCqmkIEZJhC5WqQ9HFGJ_NKwqQHIertaS0qmUU2oWty_ZTeyaSbJmkgIVNlUo9GnIkTiHKT_1Bkat1SsGBxccb6p8GzirClDA8KIch3dFFZ1vyKUzySADPBtUkJ1sOJVbc_ME/s600/IMG_20161110_164500.jpg",
+      "comment": "通常2枚目：こんぴらうどん（未公開）"
     }
   ]
 }
