@@ -1,7 +1,8 @@
 {
   "categories": [
     { "id": "enikki", "label": "絵日記", "type": "photo" },
-    { "id": "dinner", "label": "夕食", "type": "text" }
+    { "id": "dinner", "label": "夕食", "type": "text" },
+    { "id": "temperature", "label": "気温", "type": "text" }
   ],
   "entries": [
     {
@@ -17,6 +18,12 @@
       "comment": "2025年の絵日記コメント　鹿島神宮"
     },
     {
+      "date": "2024-12-29",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCHMQWDq06pvaIN4GcqQ8RCToVNmxLKSxuE4UATFIvzo8YlObsJRdIfGdJC41mwaimc2ATOPIcOJR17Sbf9yL1W-6mS1WePrsGwWInNe7un1Ar-gp4euHq48ZoYeD7H2rG5Q4qSFMZ_Puc_f7g-ZV1m0hJhht8vSnnNAO5DHxomkYPLU0PyYNxmtb_slyP/s600/PXL_20261101_021424162.jpg",
+      "comment": "2024年の絵日記コメント　猿飛甌穴群"
+    },
+    {
       "date": "2026-12-29",
       "category": "dinner",
       "comment": "豚汁と焼き魚"
@@ -25,6 +32,16 @@
       "date": "2024-12-29",
       "category": "dinner",
       "comment": "カレーライス"
+    },
+    {
+      "date": "2026-12-29",
+      "category": "temperature",
+      "comment": "11/3"
+    },
+    {
+      "date": "2025-12-29",
+      "category": "temperature",
+      "comment": "12/3"
     }
   ]
 }
