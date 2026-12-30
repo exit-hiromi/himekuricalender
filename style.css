@@ -5,7 +5,7 @@
   --muted: #6b7280;
   --border: #d1d5db;
   --accent: #2563eb;
-  --himekuri-height: clamp(200px, 34vh, 380px);
+  --himekuri-height: clamp(200px, 70vh, 580px);/* 日めくりの写真の大きさはvhで調整 */
 }
 
 * {
@@ -76,13 +76,6 @@ html, body {
   transform: scale(0.97);
 }
 
-/* タッチデバイスではPC向け左右ボタンを隠す（必要なら常時表示に変更可） */
-@media (hover: none) and (pointer: coarse) {
-  .nav-btn {
-    display: none;
-  }
-}
-
 .content {
   margin-top: 12px;
   display: flex;
@@ -105,7 +98,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #111827;
+  background: var(--bg); /* 写真の横の余白の色 #111827*/
   border-radius: 8px;
   overflow: hidden;
 }
@@ -113,14 +106,15 @@ html, body {
 .himekuri-frame img {
   max-width: 100%;
   max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-.himekuri-comment {
+.himekuri-comment {/* 日めくりのコメントの文字の大きさ */
   margin: 10px 4px 2px;
-  font-size: 1rem;
+  font-size: 1.5rem;
+  /*font-weight: 400;*/
   line-height: 1.5;
 }
 
@@ -152,9 +146,9 @@ html, body {
 
 .year-row {
   display: grid;
-  grid-template-columns: 96px 1fr;
+  grid-template-columns: 116px 1fr;/* 文字が大きくても折り返しにくくする */
   gap: 12px;
-  align-items: start;
+  align-items: center;/* start → center で行内の縦中央揃え */
   padding: 6px 0;
   border-bottom: 1px dashed #e5e7eb;
 }
@@ -164,6 +158,7 @@ html, body {
 }
 
 .year-label {
+  font-size: 1.3rem; /* まずは 1.25rem〜1.4rem 程度で調整 */
   font-weight: 700;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -171,22 +166,25 @@ html, body {
 
 .entry-photo-wrap {
   display: flex;
-  gap: 12px;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;/* flex-start → center で写真を中央揃え */
 }
 
 .entry-photo-wrap img {
-  width: 160px;
-  height: 110px;
-  object-fit: cover;
+  height: 440px; /* お好みで 200px〜300px 程度に調整 */
+  width: auto;
+  max-width: 100%;
+  object-fit: contain; /* 端を切らずに縦幅をそろえる場合 */
   border-radius: 6px;
-  flex-shrink: 0;
   background: #f3f4f6;
 }
 
 .entry-comment {
   margin: 0;
   line-height: 1.5;
+  text-align: center; /* コメントも中央揃え */
+  font-size: 1.25rem; /* まずは 1.2rem〜1.35rem 程度から調整 */
 }
 
 .empty-note {

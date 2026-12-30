@@ -1,7 +1,6 @@
 const STORAGE_KEYS = {
   lastDate: "himekuri_diary_last_date_v1",
   normalIndex: "himekuri_diary_normal_index_v1",
-  dateIndexMap: "himekuri_diary_date_index_map_v1",
 };
 
 const state = {
@@ -9,7 +8,6 @@ const state = {
   diary: { categories: [], entries: [] },
   currentDate: "",
   normalIndex: 0,
-  dateIndexMap: {},
 };
 
 function formatDate(dateObj) {
@@ -30,19 +28,16 @@ function addDays(dateStr, deltaDays) {
   return formatDate(dt);
 }
 
-function isInterruptActive(itemDateStr, targetDateStr) {
-  if (!itemDateStr) return false;
-  const start = parseDate(itemDateStr);
-  const target = parseDate(targetDateStr);
-  const expires = new Date(start.getFullYear() + 1, start.getMonth(), start.getDate());
-  return target >= start && target < expires;
+function formatWeekdayJa(dateStr) {
+  const days = ["日", "月", "火", "水", "木", "金", "土"];
+  return days[parseDate(dateStr).getDay()];
 }
 
 function findActiveInterrupt(targetDateStr) {
   const list = state.himekuri.interrupts || [];
-  // 新しい日付指定を優先するため後ろから探す
+  // 同じ日付が複数ある場合は後ろ（新しい記載）を優先
   for (let i = list.length - 1; i >= 0; i -= 1) {
-    if (isInterruptActive(list[i].date, targetDateStr)) {
+    if (list[i].date === targetDateStr) {
       return list[i];
     }
   }
@@ -53,17 +48,11 @@ function loadStorage() {
   const today = formatDate(new Date());
   state.currentDate = localStorage.getItem(STORAGE_KEYS.lastDate) || today;
   state.normalIndex = Number(localStorage.getItem(STORAGE_KEYS.normalIndex) || "0") || 0;
-  try {
-    state.dateIndexMap = JSON.parse(localStorage.getItem(STORAGE_KEYS.dateIndexMap) || "{}");
-  } catch {
-    state.dateIndexMap = {};
-  }
 }
 
 function saveStorage() {
   localStorage.setItem(STORAGE_KEYS.lastDate, state.currentDate);
   localStorage.setItem(STORAGE_KEYS.normalIndex, String(state.normalIndex));
-  localStorage.setItem(STORAGE_KEYS.dateIndexMap, JSON.stringify(state.dateIndexMap));
 }
 
 async function fetchJson(url) {
@@ -83,15 +72,7 @@ function resolveHimekuriForDate(dateStr, advanceIfNormal) {
     return { item: { image: "", comment: "通常データがありません" }, isInterrupt: false };
   }
 
-  if (Object.prototype.hasOwnProperty.call(state.dateIndexMap, dateStr)) {
-    const idx = state.dateIndexMap[dateStr] % normalList.length;
-    return { item: normalList[idx], isInterrupt: false };
-  }
-
-  const idx = advanceIfNormal
-    ? state.normalIndex % normalList.length
-    : state.normalIndex % normalList.length;
-  state.dateIndexMap[dateStr] = idx;
+  const idx = state.normalIndex % normalList.length;
   if (advanceIfNormal) {
     state.normalIndex = (idx + 1) % normalList.length;
   }
@@ -100,12 +81,12 @@ function resolveHimekuriForDate(dateStr, advanceIfNormal) {
 
 function renderHimekuri(dateStr, advanceIfNormal) {
   const { item, isInterrupt } = resolveHimekuriForDate(dateStr, advanceIfNormal);
-  const badge = document.getElementById("modeBadge");
   const img = document.getElementById("himekuriImg");
   const comment = document.getElementById("himekuriComment");
 
-  badge.textContent = isInterrupt ? "割り込み" : "通常";
-  badge.classList.toggle("is-interrupt", isInterrupt);
+//  const badge = document.getElementById("modeBadge");
+//  badge.textContent = isInterrupt ? "割り込み" : "通常";
+//  badge.classList.toggle("is-interrupt", isInterrupt);
 
   if (item.image) {
     img.src = item.image;
@@ -189,7 +170,8 @@ function renderDiary(dateStr) {
 }
 
 function render(advanceIfNormal) {
-  document.getElementById("currentDateLabel").textContent = state.currentDate;
+  document.getElementById("currentDateLabel").textContent = 
+    `${state.currentDate}（${formatWeekdayJa(state.currentDate)}）`;
   renderHimekuri(state.currentDate, advanceIfNormal);
   renderDiary(state.currentDate);
   saveStorage();
