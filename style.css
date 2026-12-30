@@ -116,6 +116,7 @@ html, body {
   font-size: 1.5rem;
   /*font-weight: 400;*/
   line-height: 1.5;
+  text-align: center; /* コメントも中央揃え */
 }
 
 .diary-categories {
@@ -172,7 +173,7 @@ html, body {
 }
 
 .entry-photo-wrap img {
-  height: 440px; /* お好みで 200px〜300px 程度に調整 */
+  height: 400px; /* お好みで 200px〜300px 程度に調整 */
   width: auto;
   max-width: 100%;
   object-fit: contain; /* 端を切らずに縦幅をそろえる場合 */
