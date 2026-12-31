@@ -1,6 +1,7 @@
 const STORAGE_KEYS = {
   lastDate: "himekuri_diary_last_date_v1",
   normalIndex: "himekuri_diary_normal_index_v1",
+  history: "himekuri_diary_history_v1",
 };
 
 const state = {
@@ -8,6 +9,7 @@ const state = {
   diary: { categories: [], entries: [] },
   currentDate: "",
   normalIndex: 0,
+  normalHistory: {},
 };
 
 function formatDate(dateObj) {
@@ -48,11 +50,25 @@ function loadStorage() {
   const today = formatDate(new Date());
   state.currentDate = localStorage.getItem(STORAGE_KEYS.lastDate) || today;
   state.normalIndex = Number(localStorage.getItem(STORAGE_KEYS.normalIndex) || "0") || 0;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.history);
+    const parsed = raw ? JSON.parse(raw) : {};
+    state.normalHistory = parsed && typeof parsed === "object" ? parsed : {};
+  } catch {
+    state.normalHistory = {};
+  }
 }
 
 function saveStorage() {
   localStorage.setItem(STORAGE_KEYS.lastDate, state.currentDate);
   localStorage.setItem(STORAGE_KEYS.normalIndex, String(state.normalIndex));
+  const cutoff = addDays(formatDate(new Date()), -365);
+  for (const key of Object.keys(state.normalHistory)) {
+    if (key < cutoff) {
+      delete state.normalHistory[key];
+    }
+  }
+  localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.normalHistory));
 }
 
 async function fetchJson(url) {
@@ -61,7 +77,7 @@ async function fetchJson(url) {
   return res.json();
 }
 
-function resolveHimekuriForDate(dateStr, advanceIfNormal) {
+function resolveHimekuriForDate(dateStr, deltaDays = 0) {
   const interrupt = findActiveInterrupt(dateStr);
   if (interrupt) {
     return { item: interrupt, isInterrupt: true };
@@ -72,15 +88,41 @@ function resolveHimekuriForDate(dateStr, advanceIfNormal) {
     return { item: { image: "", comment: "通常データがありません" }, isInterrupt: false };
   }
 
-  const idx = state.normalIndex % normalList.length;
-  if (advanceIfNormal) {
-    state.normalIndex = (idx + 1) % normalList.length;
+  const normalizeIdx = (rawIdx) => {
+    const num = Number(rawIdx);
+    if (!Number.isFinite(num)) return 0;
+    return ((num % normalList.length) + normalList.length) % normalList.length;
+  };
+
+  if (Object.prototype.hasOwnProperty.call(state.normalHistory, dateStr)) {
+    const safeIdx = normalizeIdx(state.normalHistory[dateStr]);
+    return { item: normalList[safeIdx], isInterrupt: false };
   }
+
+  const historyKeys = Object.keys(state.normalHistory).sort();
+  if (historyKeys.length > 0) {
+    const minKey = historyKeys[0];
+    const maxKey = historyKeys[historyKeys.length - 1];
+
+    // 履歴の最小日より前（または途中の未記録日）は最古履歴で固定し、履歴へ保存しない
+    if (dateStr < minKey || dateStr < maxKey) {
+      const safeIdx = normalizeIdx(state.normalHistory[minKey]);
+      return { item: normalList[safeIdx], isInterrupt: false };
+    }
+  } else if (deltaDays < 0) {
+    // 履歴が空のまま戻った場合は 0 で固定し、履歴へ保存しない
+  return { item: normalList[safeIdx], isInterrupt: false };
+  }
+
+  // 履歴が空の初回/前進、または履歴の最大日より後へ進んだ場合のみ新規採番して保存
+  const idx = normalizeIdx(state.normalIndex);
+  state.normalHistory[dateStr] = idx;
+  state.normalIndex = (idx + 1) % normalList.length;
   return { item: normalList[idx], isInterrupt: false };
 }
 
-function renderHimekuri(dateStr, advanceIfNormal) {
-  const { item, isInterrupt } = resolveHimekuriForDate(dateStr, advanceIfNormal);
+function renderHimekuri(dateStr, deltaDays = 0) {
+  const { item, isInterrupt } = resolveHimekuriForDate(dateStr, deltaDays);
   const img = document.getElementById("himekuriImg");
   const comment = document.getElementById("himekuriComment");
 
@@ -169,17 +211,17 @@ function renderDiary(dateStr) {
   });
 }
 
-function render(advanceIfNormal) {
+function render(deltaDays = 0) {
   document.getElementById("currentDateLabel").textContent = 
     `${state.currentDate}（${formatWeekdayJa(state.currentDate)}）`;
-  renderHimekuri(state.currentDate, advanceIfNormal);
+  renderHimekuri(state.currentDate, deltaDays);
   renderDiary(state.currentDate);
   saveStorage();
 }
 
 function moveDate(deltaDays) {
   state.currentDate = addDays(state.currentDate, deltaDays);
-  render(true);
+  render(deltaDays);
 }
 
 function setupControls() {
