@@ -1,47 +1,213 @@
 {
   "categories": [
-    { "id": "enikki", "label": "絵日記", "type": "photo" },
-    { "id": "dinner", "label": "夕食", "type": "text" },
-    { "id": "temperature", "label": "気温", "type": "text" }
+    {
+      "id": "enikki",
+      "label": "絵日記",
+      "type": "photo"
+    },
+    {
+      "id": "dinner",
+      "label": "夕食",
+      "type": "text"
+    },
+    {
+      "id": "temperature",
+      "label": "気温",
+      "type": "text"
+    }
   ],
   "entries": [
     {
+      "date": "2026-12-30",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMxXcbgPBlC6ghsguBIZ4uot6hCgC59xYw8hZ0WMQKtbr1xKXWEmZ9ZKWwvxnFvj12Qm1Z6V-88JJPatox41f0KOHs79U3Eh90_sQB2PRy4P25WLJoFXMjXDRI8XdaEtqKVu7oVjNdY7AOrjuNjxGTkpBjO0HjGWN9yPlN8WxMI59YfYN-2NUneIIX1BXN/s600/PXL_20261230_073215896_copy_1267x712.jpg",
+      "comment": "日めくりカレンダーアプリ作った"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "dinner",
+      "comment": "おでん"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "temperature",
+      "comment": "１２／３　晴れ"
+    },
+    {
       "date": "2026-12-29",
       "category": "enikki",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia1QC0xyVvcnV4O0zHo2u12Uv_uZLFP5jAEZrkiv2iYBs3iWzho_Zt6K5CE2fCDqDL4TPRMcQJQxGISa7IBFAXr8IkvmkIxT4onp2sbUrKPJFAFzg5UEqy7jhce2aeN6fh-HYASyqo60jFx579jJuhvfUNXIpfiKmtCTYNLfyDelOj99zSLQsZhDCjatpg/s600/DSCN0122.JPG",
-      "comment": "2026年の絵日記コメント　九十九里浜"
-    },
-    {
-      "date": "2025-12-29",
-      "category": "enikki",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbk9NbkEoRSowcFN62Lld3V9ubEGKzmfcMr9NesMmV_0Qn-UT5-Hby9VVQpOGl-u-WM3l5QgZv8rVdn1Km07x1YNqVzlnDQ5HE0IRk65emGieZ5JpCppIMbVBm02OA2S-BD5TWTvv-Ibw/w400-h300/DSCN0098.JPG",
-      "comment": "2025年の絵日記コメント　鹿島神宮"
-    },
-    {
-      "date": "2024-12-29",
-      "category": "enikki",
-      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjCHMQWDq06pvaIN4GcqQ8RCToVNmxLKSxuE4UATFIvzo8YlObsJRdIfGdJC41mwaimc2ATOPIcOJR17Sbf9yL1W-6mS1WePrsGwWInNe7un1Ar-gp4euHq48ZoYeD7H2rG5Q4qSFMZ_Puc_f7g-ZV1m0hJhht8vSnnNAO5DHxomkYPLU0PyYNxmtb_slyP/s600/PXL_20261101_021424162.jpg",
-      "comment": "2024年の絵日記コメント　猿飛甌穴群"
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiH_gMPP1-JQp-Ei2IPGA8fzUOSwTDElCxT5tjVygtjTFPY6l7W89HeE8uGGGdN0654GdzE3khMWbebROh1hQC7evXCSNBehEGkyXrfFOU_nXKWY-n_dAUNOWB3X4VYktUEW5LYxmYgzITVjDm-Eje5vCmzyGJItEcKxjh-eMZcGOrcP7mW3HkaXlklKGPs/s600/PXL_20261229_025451028_copy_1267x712.jpg",
+      "comment": "走り納め。小國神社の羊のオブジェ"
     },
     {
       "date": "2026-12-29",
       "category": "dinner",
-      "comment": "豚汁と焼き魚"
-    },
-    {
-      "date": "2024-12-29",
-      "category": "dinner",
-      "comment": "カレーライス"
+      "comment": "おでん"
     },
     {
       "date": "2026-12-29",
       "category": "temperature",
-      "comment": "11/3"
+      "comment": "１１／２　晴れ"
     },
     {
-      "date": "2025-12-29",
+      "date": "2026-12-28",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgn4T71e2lp0KO7JpLaQ1MW4eZdoLfn6g6IxnXx5zCWPMqze2rQHhNNZjwQl2j0i5l_LrhOZhBbYrnmNCQ-Z-bjapYP2TIWykNuQlIxdJu9g271AzLgnspZBBSe423Lxtw04XyZO-7dHpLAld5dm04rQEAdjgTzOdPdDu0PIcNg6jDEI7tvEV9AODb7M8x1/s600/PXL_20261228_070712947_copy_1267x712.jpg",
+      "comment": "カインズで買った椅子の足カバーを装着"
+    },
+    {
+      "date": "2026-12-28",
+      "category": "dinner",
+      "comment": "ロールキャベツ"
+    },
+    {
+      "date": "2026-12-28",
       "category": "temperature",
-      "comment": "12/3"
+      "comment": "９／０　晴れ"
+    },
+    {
+      "date": "2026-12-27",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhMa7Ji9RdVjI7K1ZeO-8He1erDF_2KAnyt0pTUxKwIJNMa3BJdBPFxOmwIczMr1dmDOmZ0_zl-BRrgXgwUPaRtOaUrtL5zoKl595SihfxJkcAUd6vATHP4491ccWmTzaTtx-7_yydMAPhR6yMMc4i5qzeJN4FhoZpnkCsLkETjX23CERCG194NLcvGeSEI/s600/PXL_20261227_003003404_copy_1267x712.jpg",
+      "comment": "パパさんチェアを片付けた"
+    },
+    {
+      "date": "2026-12-27",
+      "category": "dinner",
+      "comment": "ラザニア"
+    },
+    {
+      "date": "2026-12-27",
+      "category": "temperature",
+      "comment": "１１／５　晴"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjtLf9U_3kaQMhXeZnhn93kxxW_pp-d4rzd-xtjs9l_f3IoAFGYyxqLqWWEwr7z8ZOPXZReIiK2oxpEP4Z6EM5g4DBe7IU56zx_fswsaL7HaDgFqFcz1racyAlHN5U0HCtcVGeUtbm93lzStSIA7F5pFvZlohu-sUmC8JnGTZaRph5qiUqCOTRpqGP0L2BI/s600/PXL_20261226_111115065_copy_1267x712.jpg",
+      "comment": "久しぶりにラザニア作ったらおいしかった"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "dinner",
+      "comment": "ラザニア"
+    },
+    {
+      "date": "2026-12-26",
+      "category": "temperature",
+      "comment": "１２／３　晴"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqWRLrK4wjjtmbrj8O8MQtmI8F1ObMW-E2B3vMGy856_ulMtsSW-SB_QVfiWI7FXrGwh0sHjaAUVKBL0i1qa7ejsd1drK3NiTf0xuQi-_UFg1APdO0bEOU3qTi9ow80qmuhONiEy65R2efntvZD-JBI2KQuAYlMedqKGGL6MCiAlNikmwE8550IgpZfINw/s600/PXL_20261227_035953525_copy_1267x712.jpg",
+      "comment": "新しいキッチンマット"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "dinner",
+      "comment": "鶏の醤油煮丼"
+    },
+    {
+      "date": "2026-12-25",
+      "category": "temperature",
+      "comment": "１２／９　晴"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZjMK0BkmsdtiLp_QkuKtgMAPgeeJo8qc-NxOaBGHrqyRkPrObpkqQQ1r5qIJ06ta7m6f0knilmBLnJe2WGUBdQm6kDueX2IEkjSRZ3UAEM8QBnuHRaXbKr-oU0t4CicqaQ740xCn5GohdWrB67Orege5bgmidDOuVue8oKhEsU_g5aha73WCD8Himfr8M/s600/PXL_20261226_065135307_copy_1267x712.jpg",
+      "comment": "次の週末はリビングにワックスをかけるのだ"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "dinner",
+      "comment": "優作鍋"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "temperature",
+      "comment": "１７／９　晴"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiU3nTJG8IK5TlhUuGAHv0TTXvbjlj716lj2HxVNhIegm1db-sjiMWdLBlO7AH8huhgSfwd2BR8Lk_hR1-ZBcJvw2n2qj7yBdcU44k1QaAvFVkhD6qWdZFZUxzAqvE7DdpFGtIsk36sErxWUCWavXwMSBv2Wfjn6d7FO2SoxCEATJnFq453XYAhZgjELdTE/s600/PXL_20261223_134911484_copy_1267x712.jpg",
+      "comment": "マキが帰省中なのでゲームして遊ぶ"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "dinner",
+      "comment": "クリームシチュー"
+    },
+    {
+      "date": "2026-12-23",
+      "category": "temperature",
+      "comment": "１５／５　晴"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0F3tIqO9BhV_cZ-cpaJAfT-nEm9VXy8d9YXRF8N0KNGsdpSxKtLK8a7hjNyhECXpqA9gpYhdngeOlMcstQI-5Y6D-826TAtphwwRC6Oivq8YUV5I9HOM0DQZBxXiChySxk6i8E63NbWDuo28p-7iRM_n3RrSTfLn0jI4ZpRavLSqBHPrL-CPgqxSurDvV/s600/PXL_20261222_134732339_copy_1267x712.jpg",
+      "comment": "マキが帰省中なのでダラダラと酒を飲む"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "dinner",
+      "comment": "クリームシチュー"
+    },
+    {
+      "date": "2026-12-22",
+      "category": "temperature",
+      "comment": "１４／４　晴"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_2xZ9FwOGoVIeMUcHakGLUwmVdrkPxVd2uSyA8t_PgH-7L3jnywJJTK5Yo62OIvmxtYeX_OZKBHys-OPImu75dJ2HJ1VmvJD2a9sCZaqpEOdz2NJ-9xHqEJ6EC5omM6fSvRJhO7PwfpXYU6b-O_c_hpG2Su1X5TaEo4q-pVixQ0LLW3gV6cLMCSpnKyV_/s600/PXL_20261220_000326362_copy_1267x712.jpg",
+      "comment": "昨日、キッチンのスイングドアを撤去した"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "dinner",
+      "comment": "クリームシチュー"
+    },
+    {
+      "date": "2026-12-21",
+      "category": "temperature",
+      "comment": "１１／６　雨"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgSd8CNmkFQlQgp5GBEB-hwfketZMoD1N4MFVAk1wnUEnL-kLYyT9fUfV3NR2k8sFlFl6-6bQyJPV06jsJqOQn_-euqdg8erXd_f37Oo6peOk-EUccB9WZKiYQOEs91X_onTV-MZ0Fv_dg0hk_vXDZxTvVZ1f7iFX8Fj0L449QTBGy18MFjslEyKlDxfUgg/s600/PXL_20261220_231319245_copy_1536x864.jpg",
+      "comment": "初めてザワークラウト作ってみた"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "dinner",
+      "comment": "豆腐お好み焼き"
+    },
+    {
+      "date": "2026-12-20",
+      "category": "temperature",
+      "comment": "１２／６　雨"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "enikki",
+      "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhT6Af965G5fRhephcPUvKYtPFEyygn-_jdXbNRXlO94Yu_-5BT5w9h7bBEXJakBcHXOHwdDJs4RJRBD0XLOiFTIluVDj2h6vSydZFzzw_e-PSYrW5QqlEgVj5q32EVdYT3cW1GFqJpkgHn373WPrijLRAJRLM7ky-WDd5ZWoX8oGGldNVgLa6E0ZI04AgS/s600/PXL_20261220_053201861_copy_1920x1080.jpg",
+      "comment": "ダイニングとキッチンのワックスがけ"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "dinner",
+      "comment": "外食：にんじんパパ"
+    },
+    {
+      "date": "2026-12-19",
+      "category": "temperature",
+      "comment": "１５／９　晴れ"
     }
   ]
 }
