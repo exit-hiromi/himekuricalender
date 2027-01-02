@@ -1,8 +1,38 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut,
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  runTransaction,
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
 const STORAGE_KEYS = {
   lastDate: "himekuri_diary_last_date_v1",
   normalIndex: "himekuri_diary_normal_index_v1",
   history: "himekuri_diary_history_v1",
 };
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB2q3k4-Lz1bmQfSoq2pakPKvon4TdGkos",
+  authDomain: "himekuri-app-c147f.firebaseapp.com",
+  projectId: "himekuri-app-c147f",
+  storageBucket: "himekuri-app-c147f.firebasestorage.app",
+  messagingSenderId: "628250705906",
+  appId: "1:628250705906:web:9c0bb631c944f8d4e5356b",
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+const provider = new GoogleAuthProvider();
+const sharedDocRef = doc(db, "himekuriState", "shared");
 
 const state = {
   himekuri: { interrupts: [], normal: [] },
@@ -10,6 +40,8 @@ const state = {
   currentDate: "",
   normalIndex: 0,
   normalHistory: {},
+  user: null,
+  cloudLoaded: false,
 };
 
 function formatDate(dateObj) {
@@ -71,6 +103,39 @@ function saveStorage() {
   localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(state.normalHistory));
 }
 
+async function loadSharedStateFromCloud() {
+  const snap = await getDoc(sharedDocRef);
+  if (!snap.exists()) return;
+  const data = snap.data() || {};
+  if (data.history && typeof data.history === "object") {
+    state.normalHistory = { ...state.normalHistory, ...data.history };
+  }
+  if (typeof data.normalIndex === "number" && Number.isFinite(data.normalIndex)) {
+    state.normalIndex = data.normalIndex;
+  }
+  state.cloudLoaded = true;
+  saveStorage();
+}
+
+async function saveSharedStateToCloud() {
+  if (!state.user || !state.cloudLoaded) return;
+  const localHistory = { ...state.normalHistory };
+  const localIndex = state.normalIndex;
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(sharedDocRef);
+    const remote = snap.exists() ? snap.data() || {} : {};
+    const mergedHistory = {
+      ...(remote.history && typeof remote.history === "object" ? remote.history : {}),
+      ...localHistory,
+    };
+    tx.set(
+      sharedDocRef,
+      { history: mergedHistory, normalIndex: localIndex },
+      { merge: true }
+    );
+  });
+}
+
 async function fetchJson(url) {
   const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
@@ -111,7 +176,7 @@ function resolveHimekuriForDate(dateStr, deltaDays = 0) {
     }
   } else if (deltaDays < 0) {
     // 履歴が空のまま戻った場合は 0 で固定し、履歴へ保存しない
-  return { item: normalList[safeIdx], isInterrupt: false };
+  return { item: normalList[0], isInterrupt: false };
   }
 
   // 履歴が空の初回/前進、または履歴の最大日より後へ進んだ場合のみ新規採番して保存
@@ -227,7 +292,13 @@ function moveDate(deltaDays) {
 function setupControls() {
   document.getElementById("prevBtn").addEventListener("click", () => moveDate(-1));
   document.getElementById("nextBtn").addEventListener("click", () => moveDate(1));
-
+  document.getElementById("authBtn").addEventListener("click", async () => {
+    if (state.user) {
+      await signOut(auth);
+    } else {
+      await signInWithPopup(auth, provider);
+    }
+  });
   const swipeArea = document.getElementById("swipeArea");
   let startX = 0;
   let startY = 0;
@@ -261,6 +332,21 @@ async function init() {
 
   render(false);
 
+  onAuthStateChanged(auth, async (user) => {
+    state.user = user;
+    const authBtn = document.getElementById("authBtn");
+    if (authBtn) authBtn.textContent = user ? "ログアウト" : "ログイン";
+    if (user) {
+      try {
+        await loadSharedStateFromCloud();
+        render(0);
+        await saveSharedStateToCloud();
+      } catch (err) {
+        document.getElementById("himekuriComment").textContent = `同期エラー: ${err.message}`;
+      }
+    }
+  });
+  
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
