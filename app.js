@@ -33,10 +33,14 @@ const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 const provider = new GoogleAuthProvider();
 const sharedDocRef = doc(db, "himekuriState", "shared");
+const diaryTextDocRef = doc(db, "himekuriState", "diaryText");
 
 const state = {
   himekuri: { interrupts: [], normal: [] },
   diary: { categories: [], entries: [] },
+  diaryTextEntries: {},
+  diaryTextLoaded: false,
+  editingTarget: null,
   currentDate: "",
   normalIndex: 0,
   normalHistory: {},
@@ -134,6 +138,41 @@ async function saveSharedStateToCloud() {
       { history: mergedHistory, normalIndex: localIndex },
       { merge: true }
     );
+  });
+}
+
+async function loadDiaryTextFromCloud() {
+  const snap = await getDoc(diaryTextDocRef);
+  if (snap.exists()) {
+    const data = snap.data() || {};
+    state.diaryTextEntries =
+      data.entries && typeof data.entries === "object" ? data.entries : {};
+  } else {
+    state.diaryTextEntries = {};
+  }
+  state.diaryTextLoaded = true;
+}
+
+async function saveDiaryTextEntryToCloud(dateStr, categoryId, textValue) {
+  if (!state.user) throw new Error("ログインが必要です");
+  const trimmed = String(textValue ?? "").trim();
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(diaryTextDocRef);
+    const remote = snap.exists() ? snap.data() || {} : {};
+    const nextEntries = {
+      ...(remote.entries && typeof remote.entries === "object" ? remote.entries : {}),
+    };
+    const dayMap = { ...(nextEntries[dateStr] && typeof nextEntries[dateStr] === "object" ? nextEntries[dateStr] : {}) };
+    if (trimmed) {
+      dayMap[categoryId] = trimmed;
+      nextEntries[dateStr] = dayMap;
+    } else {
+      delete dayMap[categoryId];
+      if (Object.keys(dayMap).length === 0) delete nextEntries[dateStr];
+      else nextEntries[dateStr] = dayMap;
+    }
+    tx.set(diaryTextDocRef, { entries: nextEntries }, { merge: true });
+    state.diaryTextEntries = nextEntries;
   });
 }
 
@@ -242,12 +281,14 @@ function renderDiary(dateStr) {
       row.appendChild(yearLabel);
 
       const body = document.createElement("div");
-      if (!hit) {
-        const empty = document.createElement("span");
-        empty.className = "empty-note";
-        empty.textContent = "記録なし";
-        body.appendChild(empty);
-      } else if (cat.type === "photo") {
+
+      if (cat.type === "photo") {
+        if (!hit) {
+          const empty = document.createElement("span");
+          empty.className = "empty-note";
+          empty.textContent = "記録なし";
+          body.appendChild(empty);
+        } else {
         const wrap = document.createElement("div");
         wrap.className = "entry-photo-wrap";
         if (hit.image) {
@@ -261,10 +302,15 @@ function renderDiary(dateStr) {
         p.textContent = hit.comment || "";
         wrap.appendChild(p);
         body.appendChild(wrap);
+        }
       } else {
+        const cloudText = state.diaryTextEntries?.[keyDate]?.[cat.id];
+        const displayText = typeof cloudText === "string" ? cloudText : "";
         const p = document.createElement("p");
         p.className = "entry-comment";
-        p.textContent = hit.comment || "";
+        p.textContent = displayText || "記録なし";
+        p.dataset.editable = "true";
+        p.addEventListener("click", () => openDiaryEditDialog(keyDate, cat, displayText));
         body.appendChild(p);
       }
 
@@ -275,6 +321,22 @@ function renderDiary(dateStr) {
     card.appendChild(list);
     container.appendChild(card);
   });
+}
+
+function openDiaryEditDialog(dateStr, cat, currentText) {
+  if (!state.user) {
+    alert("編集するにはログインしてください");
+    return;
+  }
+  const dialog = document.getElementById("diaryEditDialog");
+  const meta = document.getElementById("diaryEditMeta");
+  const input = document.getElementById("diaryEditInput");
+  if (!dialog || !meta || !input) return;
+  state.editingTarget = { dateStr, categoryId: cat.id };
+  meta.textContent = `${dateStr} / ${cat.label}`;
+  input.value = currentText || "";
+  dialog.showModal();
+  input.focus();
 }
 
 function render(deltaDays = 0) {
@@ -303,6 +365,26 @@ function setupControls() {
       await signInWithPopup(auth, provider);
     }
   });
+
+  const editForm = document.getElementById("diaryEditForm");
+  const editDialog = document.getElementById("diaryEditDialog");
+  const cancelBtn = document.getElementById("diaryEditCancelBtn");
+  cancelBtn?.addEventListener("click", () => editDialog?.close());
+  editForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!state.editingTarget) return;
+    const { dateStr, categoryId } = state.editingTarget;
+    const val = document.getElementById("diaryEditInput")?.value ?? "";
+    try {
+      await saveDiaryTextEntryToCloud(dateStr, categoryId, val);
+      editDialog?.close();
+      renderDiary(state.currentDate);
+    } catch (err) {
+      console.warn("Diary text save failed:", err);
+      alert(`保存に失敗しました: ${err.message}`);
+    }
+  });
+
   const swipeArea = document.getElementById("swipeArea");
   let startX = 0;
   let startY = 0;
@@ -343,11 +425,16 @@ async function init() {
     if (user) {
       try {
         await loadSharedStateFromCloud();
+        await loadDiaryTextFromCloud();
         render(0);
         await saveSharedStateToCloud();
       } catch (err) {
         document.getElementById("himekuriComment").textContent = `同期エラー: ${err.message}`;
       }
+    } else {
+      state.diaryTextEntries = {};
+      state.diaryTextLoaded = false;
+      renderDiary(state.currentDate);
     }
   });
   

@@ -192,3 +192,94 @@ html, body {
   color: var(--muted);
   font-size: 0.92rem;
 }
+
+--- a/style.css
++++ b/style.css
+@@ -162,3 +162,67 @@
+ .empty-note {
+   color: var(--muted);
+   font-size: 0.92rem;
+ }
+
+.entry-comment[data-editable="true"] {
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px dashed transparent;
+}
+
+.entry-comment[data-editable="true"]:hover {
+  border-color: var(--border);
+  background: var(--bg);
+}
+
+#diaryEditDialog {
+  width: min(92vw, 520px);
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+}
+
+#diaryEditDialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+#diaryEditForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+#diaryEditMeta {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#diaryEditInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#diaryEditInput:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#diaryEditForm > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#diaryEditCancelBtn,
+#diaryEditSaveBtn {
+  min-width: 96px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#diaryEditCancelBtn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+#diaryEditSaveBtn {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}

@@ -1,4 +1,4 @@
-const CACHE_NAME = "himekuri-diary-v3";
+const CACHE_NAME = "himekuri-diary-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
