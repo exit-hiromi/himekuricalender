@@ -105,13 +105,14 @@ function saveStorage() {
 
 async function loadSharedStateFromCloud() {
   const snap = await getDoc(sharedDocRef);
-  if (!snap.exists()) return;
-  const data = snap.data() || {};
-  if (data.history && typeof data.history === "object") {
-    state.normalHistory = { ...state.normalHistory, ...data.history };
-  }
-  if (typeof data.normalIndex === "number" && Number.isFinite(data.normalIndex)) {
-    state.normalIndex = data.normalIndex;
+  if (snap.exists()) {
+    const data = snap.data() || {};
+    if (data.history && typeof data.history === "object") {
+      state.normalHistory = { ...state.normalHistory, ...data.history };
+    }
+    if (typeof data.normalIndex === "number" && Number.isFinite(data.normalIndex)) {
+      state.normalIndex = data.normalIndex;
+    }
   }
   state.cloudLoaded = true;
   saveStorage();
