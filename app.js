@@ -288,6 +288,9 @@ function render(deltaDays = 0) {
 function moveDate(deltaDays) {
   state.currentDate = addDays(state.currentDate, deltaDays);
   render(deltaDays);
+  saveSharedStateToCloud().catch((err) => {
+    console.warn("Cloud sync failed:", err);
+  });
 }
 
 function setupControls() {
